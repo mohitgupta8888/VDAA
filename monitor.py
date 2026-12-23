@@ -12,7 +12,17 @@ PAYLOAD = {
 }
 
 def check_availability():
-    response = requests.post(
+    session = requests.Session()
+
+    session.headers.update({
+        "User-Agent": "Mozilla/5.0",
+        "Accept": "application/json",
+        "Content-Type": "application/json",
+        "Origin": "https://online.maavaishnodevi.org",
+        "Referer": "https://online.maavaishnodevi.org/"
+    })
+
+    response = session.post(
         API_URL,
         json=PAYLOAD,
         timeout=30
